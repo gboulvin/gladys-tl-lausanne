@@ -3,177 +3,414 @@
   "type": "device",
   "name": "tl Lausanne",
   "description": {
-    "en": "Next metro and bus departures in Lausanne",
-    "fr": "Intégration tl Lausanne pour Gladys Assistant.",
-    "de": "tl Lausanne-Integration für Gladys Assistant.",
-    "es": "Integración de tl Lausanne para Gladys Assistant."
+    "en": "Next tl metro and bus departures in Lausanne",
+    "fr": "Prochains départs des métros et bus tl à Lausanne",
+    "de": "Nächste tl-Metro- und Busabfahrten in Lausanne",
+    "es": "Próximas salidas de metro y bus tl en Lausana"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-tl-lausanne:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-tl-lausanne/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
+  "countries": ["CH"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Departures come from the free transport.opendata.ch API: no account, no API key. Enter the name of the stop to follow.",
+        "fr": "Les départs viennent de l'API gratuite transport.opendata.ch : pas de compte, pas de clé d'API. Saisissez le nom de l'arrêt à suivre.",
+        "de": "Die Abfahrten stammen von der kostenlosen API transport.opendata.ch: kein Konto, kein API-Schlüssel. Geben Sie die Haltestelle ein.",
+        "es": "Las salidas vienen de la API gratuita transport.opendata.ch: sin cuenta ni clave de API. Indique el nombre de la parada."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://transport.opendata.ch/docs.html",
+          "label": {
+            "en": "transport.opendata.ch documentation",
+            "fr": "Documentation transport.opendata.ch",
+            "de": "Dokumentation transport.opendata.ch",
+            "es": "Documentación de transport.opendata.ch"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "stop",
+      "type": "string",
+      "label": {
+        "en": "Stop",
+        "fr": "Arrêt",
+        "de": "Haltestelle",
+        "es": "Parada"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "description": {
+        "en": "Name of the stop to follow, e.g. Lausanne, gare.",
+        "fr": "Nom de l'arrêt à suivre, par exemple Lausanne, gare.",
+        "de": "Name der Haltestelle, z. B. Lausanne, gare.",
+        "es": "Nombre de la parada, por ejemplo Lausanne, gare."
+      },
+      "placeholder": {
+        "en": "e.g. Lausanne, gare",
+        "fr": "ex. Lausanne, gare",
+        "de": "z. B. Lausanne, gare",
+        "es": "p. ej. Lausanne, gare"
+      },
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "default": "Lausanne, gare"
     },
     {
-      "key": "longitude",
+      "key": "soon_minutes",
       "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "\"Departing soon\" threshold (min)",
+        "fr": "Seuil « départ imminent » (min)",
+        "de": "Schwelle «Abfahrt bald» (Min.)",
+        "es": "Umbral «salida inminente» (min)"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "description": {
+        "en": "The departure_soon trigger fires when a departure is at most this many minutes away.",
+        "fr": "Le déclencheur departure_soon part quand un départ est à ce nombre de minutes ou moins.",
+        "de": "Der Auslöser departure_soon feuert, wenn eine Abfahrt höchstens so viele Minuten entfernt ist.",
+        "es": "El disparador departure_soon se activa cuando una salida está a este número de minutos o menos."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 5,
+      "min": 1,
+      "max": 60
+    },
+    {
+      "key": "delay_minutes",
+      "type": "number",
+      "label": {
+        "en": "Delay threshold (min)",
+        "fr": "Seuil de retard (min)",
+        "de": "Verspätungsschwelle (Min.)",
+        "es": "Umbral de retraso (min)"
+      },
+      "description": {
+        "en": "The departure_delayed trigger fires when a departure is at least this late.",
+        "fr": "Le déclencheur departure_delayed part quand un départ a au moins ce retard.",
+        "de": "Der Auslöser departure_delayed feuert, wenn eine Abfahrt mindestens so verspätet ist.",
+        "es": "El disparador departure_delayed se activa cuando una salida lleva al menos este retraso."
+      },
+      "required": false,
+      "default": 3,
+      "min": 1,
+      "max": 60
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often departures are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des départs, en secondes (une minute minimum).",
+        "de": "Wie oft die Abfahrten gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de las salidas, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_stop",
+      "label": {
+        "en": "Test the stop",
+        "fr": "Tester l'arrêt",
+        "de": "Haltestelle testen",
+        "es": "Probar la parada"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "departure_soon",
+      "label": {
+        "en": "Departure soon",
+        "fr": "Départ imminent",
+        "de": "Abfahrt bald",
+        "es": "Salida inminente"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A bus or metro leaves within the configured threshold. Fired once per departure.",
+        "fr": "Un bus ou métro part dans le seuil configuré. Émis une fois par départ.",
+        "de": "Ein Bus oder eine Metro fährt innerhalb der Schwelle ab. Einmal pro Abfahrt.",
+        "es": "Un bus o metro sale dentro del umbral configurado. Una vez por salida."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line",
+            "fr": "Ligne",
+            "de": "Linie",
+            "es": "Línea"
+          },
+          "placeholder": {
+            "en": "e.g. m2 (empty = any)",
+            "fr": "ex. m2 (vide = toutes)",
+            "de": "z. B. m2 (leer = alle)",
+            "es": "p. ej. m2 (vacío = todas)"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "stop",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Stop",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line",
+            "fr": "Ligne",
+            "de": "Linie",
+            "es": "Línea"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Destination",
+            "de": "Ziel",
+            "es": "Destino"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes before departure",
+            "fr": "Minutes avant le départ",
+            "de": "Minuten bis zur Abfahrt",
+            "es": "Minutos hasta la salida"
+          }
+        },
+        {
+          "key": "delay",
+          "type": "number",
+          "label": {
+            "en": "Delay (min)",
+            "fr": "Retard (min)",
+            "de": "Verspätung (Min.)",
+            "es": "Retraso (min)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "departure_delayed",
+      "label": {
+        "en": "Departure delayed",
+        "fr": "Départ retardé",
+        "de": "Abfahrt verspätet",
+        "es": "Salida retrasada"
+      },
+      "description": {
+        "en": "A departure is late by at least the configured threshold. Fired once per departure.",
+        "fr": "Un départ a au moins le retard configuré. Émis une fois par départ.",
+        "de": "Eine Abfahrt ist mindestens so verspätet wie die Schwelle. Einmal pro Abfahrt.",
+        "es": "Una salida lleva al menos el retraso configurado. Una vez por salida."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line",
+            "fr": "Ligne",
+            "de": "Linie",
+            "es": "Línea"
+          },
+          "placeholder": {
+            "en": "e.g. m2 (empty = any)",
+            "fr": "ex. m2 (vide = toutes)",
+            "de": "z. B. m2 (leer = alle)",
+            "es": "p. ej. m2 (vacío = todas)"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "stop",
+          "type": "string",
+          "label": {
+            "en": "Stop",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line",
+            "fr": "Ligne",
+            "de": "Linie",
+            "es": "Línea"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Destination",
+            "de": "Ziel",
+            "es": "Destino"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes before departure",
+            "fr": "Minutes avant le départ",
+            "de": "Minuten bis zur Abfahrt",
+            "es": "Minutos hasta la salida"
+          }
+        },
+        {
+          "key": "delay",
+          "type": "number",
+          "label": {
+            "en": "Delay (min)",
+            "fr": "Retard (min)",
+            "de": "Verspätung (Min.)",
+            "es": "Retraso (min)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_departures",
+      "label": {
+        "en": "Refresh departures",
+        "fr": "Rafraîchir les départs",
+        "de": "Abfahrten aktualisieren",
+        "es": "Actualizar salidas"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the departures now and return the next one.",
+        "fr": "Lit les départs maintenant et renvoie le prochain.",
+        "de": "Liest die Abfahrten jetzt und gibt die nächste zurück.",
+        "es": "Lee las salidas ahora y devuelve la siguiente."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "departures_count",
+          "type": "number",
+          "label": {
+            "en": "Departures found",
+            "fr": "Départs trouvés",
+            "de": "Gefundene Abfahrten",
+            "es": "Salidas encontradas"
+          }
+        },
+        {
+          "key": "next_minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes to the next departure (-1 if none)",
+            "fr": "Minutes avant le prochain départ (-1 si aucun)",
+            "de": "Minuten bis zur nächsten Abfahrt (-1 wenn keine)",
+            "es": "Minutos hasta la próxima salida (-1 si no hay)"
+          }
+        },
+        {
+          "key": "next_line",
+          "type": "string",
+          "label": {
+            "en": "Next line",
+            "fr": "Prochaine ligne",
+            "de": "Nächste Linie",
+            "es": "Próxima línea"
+          }
+        },
+        {
+          "key": "next_destination",
+          "type": "string",
+          "label": {
+            "en": "Next destination",
+            "fr": "Prochaine destination",
+            "de": "Nächstes Ziel",
+            "es": "Próximo destino"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "next_departures",
+      "label": {
+        "en": "Next departures",
+        "fr": "Prochains départs",
+        "de": "Nächste Abfahrten",
+        "es": "Próximas salidas"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Next departures of the stop, with delays, and a refresh button.",
+        "fr": "Prochains départs de l'arrêt, avec les retards, et un bouton de rafraîchissement.",
+        "de": "Nächste Abfahrten der Haltestelle mit Verspätungen und Aktualisieren-Taste.",
+        "es": "Próximas salidas de la parada, con retrasos y un botón de actualizar."
+      },
+      "icon": "clock",
+      "action_timeout_seconds": 30
     }
   ]
 }

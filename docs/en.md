@@ -1,6 +1,6 @@
 # tl Lausanne
 
-Next metro and bus departures in Lausanne
+Next tl metro and bus departures in Lausanne.
 
 ## Installation
 
@@ -10,11 +10,17 @@ Next metro and bus departures in Lausanne
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and enter the **stop** to follow (default `Lausanne, gare`). Optionally set the "departing soon" threshold, the delay threshold and the refresh interval (one minute minimum). Use **Test the stop** to check the name. No account or API key is needed: data comes from the free [transport.opendata.ch](https://transport.opendata.ch) API, so the integration needs Internet access (cloud) and covers Switzerland only.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The integration creates one device, **tl departures**: minutes to the next and the second departure, delay and line and destination of the next one. Add it to your dashboards or use it in scenes. One stop is followed; the device stays the same if you change the stop.
+
+## Scenes and dashboards
+
+- Triggers: **Departure soon** (`departure_soon`) and **Departure delayed** (`departure_delayed`), fired once per departure, with the line, destination, minutes and delay as variables. You can filter by line.
+- Action: **Refresh departures** reads the board now and returns the number of departures, the minutes, line and destination of the next one. It never fires a trigger.
+- Widget: **Next departures** lists the next departures with delays and has a refresh button.
 
 ## Help
 
