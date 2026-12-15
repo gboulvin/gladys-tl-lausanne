@@ -1,45 +1,38 @@
 // -----------------------------------------------------------------------------
-// Integration configuration.
-//
-// The configuration is filled in by the user in Gladys, from the `config_schema`
-// declared in `gladys-assistant-integration.json`. The SDK fetches it for you
-// (`gladys.getConfig()`) and notifies you of every change through
-// `gladys.onConfigUpdated()`.
-//
-// This module only provides defaults and normalizes the received object, so the
-// rest of the code never has to deal with `undefined`.
+// Integration configuration, filled in by the user from the `config_schema` of
+// the manifest. Defaults MUST stay consistent with the manifest `default`s.
 // -----------------------------------------------------------------------------
 
-// Defaults: they MUST stay consistent with the `default` values declared in the
-// `config_schema` of the manifest.
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
-  poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
+  // Stop name, as the transport.opendata.ch location search understands it.
+  stop: 'Lausanne, gare',
+  // Seconds between two reads. Gladys polls at most once a minute: slower
+  // intervals are applied by skipping polls (see createPoller).
+  poll_frequency: 60,
+  // `departure_soon` fires when a departure is at most this many minutes away.
+  soon_minutes: 5,
+  // `departure_delayed` fires when a departure is late by at least this.
+  delay_minutes: 3,
+};
+
+const toNumber = (value, fallback) => {
+  const number = Number(value ?? fallback);
+  return Number.isFinite(number) ? number : fallback;
 };
 
 /**
- * Merge the user config with the defaults.
+ * Merge the user config with the defaults, forcing the types (a form can send
+ * strings).
  * @param {Record<string, unknown>} raw config returned by the SDK
  */
 export function normalizeConfig(raw = {}) {
+  const stop = typeof raw.stop === 'string' ? raw.stop.trim() : '';
   return {
     ...DEFAULT_CONFIG,
     ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
-    poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
+    stop: stop || DEFAULT_CONFIG.stop,
+    poll_frequency: Math.max(60, toNumber(raw.poll_frequency, DEFAULT_CONFIG.poll_frequency)),
+    soon_minutes: toNumber(raw.soon_minutes, DEFAULT_CONFIG.soon_minutes),
+    delay_minutes: toNumber(raw.delay_minutes, DEFAULT_CONFIG.delay_minutes),
   };
 }

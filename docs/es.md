@@ -1,20 +1,26 @@
 # tl Lausanne
 
-Integración de tl Lausanne para Gladys Assistant.
+Próximas salidas de metro y bus tl en Lausana.
 
 ## Instalación
 
 1. En Gladys, abra **Integraciones** y luego la tienda de integraciones externas.
-2. Busque **tl Lausanne** y haga clic en **Instalar**.
-3. Espere a que el contenedor arranque: la integración aparece en la lista.
+2. Busque **tl Lausanne** y pulse **Instalar**.
+3. Espere a que arranque el contenedor: la integración aparece en la lista.
 
 ## Configuración
 
-Abra la pestaña **Configuración** de la integración y rellene los campos solicitados. Cada campo se explica directamente en la pantalla. Guarde: la integración se conecta y muestra su estado.
+Abra la pestaña **Configuración** e indique la **parada** a seguir (por defecto `Lausanne, gare`). Opcionalmente ajuste el umbral «salida inminente», el umbral de retraso y el intervalo de actualización (mínimo un minuto). **Probar la parada** comprueba el nombre. No hace falta cuenta ni clave de API: los datos vienen de la API gratuita [transport.opendata.ch](https://transport.opendata.ch), así que la integración necesita Internet (nube) y solo cubre Suiza.
 
 ## Uso
 
-Los dispositivos encontrados por la integración aparecen en Gladys. Puede añadirlos a sus paneles y usarlos en sus escenas.
+La integración crea un dispositivo, **tl departures**: minutos hasta la próxima y la segunda salida, retraso, y línea y destino de la próxima. Añádalo a sus paneles o úselo en escenas. Se sigue una sola parada; el dispositivo sigue siendo el mismo si la cambia.
+
+## Escenas y paneles
+
+- Disparadores: **Salida inminente** (`departure_soon`) y **Salida retrasada** (`departure_delayed`), una vez por salida, con línea, destino, minutos y retraso como variables. Se puede filtrar por línea.
+- Acción: **Actualizar salidas** lee las salidas ahora y devuelve el número, los minutos, la línea y el destino de la próxima. Nunca activa un disparador.
+- Widget: **Próximas salidas** lista las próximas salidas con retrasos y un botón de actualizar.
 
 ## Ayuda
 

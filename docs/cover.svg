@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#1d1d1b"/>
+  <rect y="400" width="800" height="134" fill="#e2001a"/>
+  <rect y="388" width="800" height="12" fill="#ffffff"/>
+  <!-- tram/bus body -->
+  <rect x="180" y="130" width="440" height="210" rx="34" fill="#e2001a"/>
+  <rect x="180" y="250" width="440" height="22" fill="#ffffff"/>
+  <rect x="210" y="156" width="110" height="76" rx="10" fill="#cfe6f5"/>
+  <rect x="345" y="156" width="110" height="76" rx="10" fill="#cfe6f5"/>
+  <rect x="480" y="156" width="110" height="76" rx="10" fill="#cfe6f5"/>
+  <circle cx="270" cy="340" r="34" fill="#1d1d1b" stroke="#ffffff" stroke-width="8"/>
+  <circle cx="530" cy="340" r="34" fill="#1d1d1b" stroke="#ffffff" stroke-width="8"/>
+  <circle cx="620" cy="296" r="9" fill="#ffd400"/>
+  <circle cx="180" cy="296" r="9" fill="#ffd400"/>
+  <!-- clock -->
+  <circle cx="680" cy="110" r="54" fill="#ffffff"/>
+  <circle cx="680" cy="110" r="44" fill="none" stroke="#1d1d1b" stroke-width="6"/>
+  <path d="M680 110 V80 M680 110 L702 122" stroke="#e2001a" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <text x="400" y="470" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="64" fill="#ffffff">tl Lausanne</text>
+  <text x="400" y="510" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" fill="#ffffff">Metro &amp; bus departures</text>
+</svg>

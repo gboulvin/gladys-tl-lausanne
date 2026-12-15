@@ -2,7 +2,7 @@
 
 Next metro and bus departures in Lausanne
 
-_Intégration tl Lausanne pour Gladys Assistant._
+_Prochains départs des métros et bus tl à Lausanne._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 

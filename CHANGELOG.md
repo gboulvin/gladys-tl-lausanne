@@ -12,6 +12,18 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the tl Lausanne integration, created from the Gladys JavaScript template.
+- First version of the tl Lausanne integration: next metro and bus departures of a Lausanne stop, read from the free transport.opendata.ch API (cloud, Switzerland only).
+- Device **tl departures**: minutes to the next two departures, delay, line and destination of the next one.
+- Scene triggers `departure_soon` and `departure_delayed`, fired once per departure.
+- Scene action `refresh_departures` and dashboard widget `next_departures`.
+- Descriptions and texts in English, French, German and Spanish; cover image.
+
+### Changed
+
+- Checked the SDK `@gladysassistant/integration-sdk`: `0.16.1` is already the latest version.
+
+### Removed
+
+- The demonstration devices, weather driver, trigger, action and widget of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-tl-lausanne/commits/main
