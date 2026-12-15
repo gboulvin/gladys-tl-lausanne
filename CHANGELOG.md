@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-15
+
 ### Added
 
 - First version of the tl Lausanne integration: next metro and bus departures of a Lausanne stop, read from the free transport.opendata.ch API (cloud, Switzerland only).
@@ -26,4 +28,5 @@ the notes of the version's GitHub Release.
 
 - The demonstration devices, weather driver, trigger, action and widget of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-tl-lausanne/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-tl-lausanne/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-tl-lausanne/releases/tag/v1.1.0
